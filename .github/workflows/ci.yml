@@ -1,0 +1,20 @@
+name: ci
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: đăng nhập vào dockerhub
+        run: docker login -u phonghuynh1501 -p ${{secrets.PASS_DOCKER}}
+
+      - name: build docker image
+        run: docker build -t phonghuynh1501/img-gateway:latest .
+
+      - name: push docker image
+        run: docker push phonghuynh1501/img-gateway:latest
