@@ -11,15 +11,15 @@ jobs:
     runs-on: node_55
 
     steps:
-    - name: dừng container be
-      run: sudo docker container stop con-gateway-dc
+      - name: dừng container be
+        run: sudo docker container stop con-gateway-dc
 
-    - name: xóa container be
-      run: sudo docker container remove con-gateway-dc
+      - name: xóa container be
+        run: sudo docker container remove con-gateway-dc
 
-    - name: xóa image be
-      run: sudo docker image remove phonghuynh1501/img-gateway
+      - name: xóa image be
+        run: sudo docker image remove phonghuynh1501/img-gateway
 
-    - name: chạy lại source
-      working-directory: /home/ubuntu/nestjs
-      run: sudo docker compose up -d
+      - name: chạy lại source
+        working-directory: /home/ubuntu/nestjs
+        run: sudo docker compose up -d
